@@ -1,0 +1,776 @@
+[1mdiff --git a/.flake8 b/.flake8[m
+[1mdeleted file mode 100644[m
+[1mindex 9e52a68..0000000[m
+[1m--- a/.flake8[m
+[1m+++ /dev/null[m
+[36m@@ -1,73 +0,0 @@[m
+[31m-[flake8][m
+[31m-ignore =[m
+[31m-    B007,[m
+[31m-    B009,[m
+[31m-    B010,[m
+[31m-    B950,[m
+[31m-    E101,[m
+[31m-    E111,[m
+[31m-    E114,[m
+[31m-    E116,[m
+[31m-    E117,[m
+[31m-    E121,[m
+[31m-    E122,[m
+[31m-    E123,[m
+[31m-    E124,[m
+[31m-    E125,[m
+[31m-    E126,[m
+[31m-    E127,[m
+[31m-    E128,[m
+[31m-    E131,[m
+[31m-    E201,[m
+[31m-    E202,[m
+[31m-    E203,[m
+[31m-    E211,[m
+[31m-    E221,[m
+[31m-    E222,[m
+[31m-    E223,[m
+[31m-    E224,[m
+[31m-    E225,[m
+[31m-    E226,[m
+[31m-    E228,[m
+[31m-    E231,[m
+[31m-    E241,[m
+[31m-    E242,[m
+[31m-    E251,[m
+[31m-    E261,[m
+[31m-    E262,[m
+[31m-    E265,[m
+[31m-    E266,[m
+[31m-    E271,[m
+[31m-    E272,[m
+[31m-    E273,[m
+[31m-    E274,[m
+[31m-    E301,[m
+[31m-    E302,[m
+[31m-    E303,[m
+[31m-    E305,[m
+[31m-    E306,[m
+[31m-    E402,[m
+[31m-    E501,[m
+[31m-    E502,[m
+[31m-    E701,[m
+[31m-    E702,[m
+[31m-    E703,[m
+[31m-    E741,[m
+[31m-    F403,[m
+[31m-    W191,[m
+[31m-    W291,[m
+[31m-    W292,[m
+[31m-    W293,[m
+[31m-    W391,[m
+[31m-    W503,[m
+[31m-    W504,[m
+[31m-    E711,[m
+[31m-    E129,[m
+[31m-    F841,[m
+[31m-    E713,[m
+[31m-    E712,[m
+[31m-    B023[m
+[31m-[m
+[31m-[m
+[31m-max-line-length = 200[m
+[31m-exclude=.github/**/*.py,toolbox/doctypes.py[m
+\ No newline at end of file[m
+[1mdiff --git a/.github/assets/audio_search-awesomebar.png b/.github/assets/audio_search-awesomebar.png[m
+[1mdeleted file mode 100644[m
+[1mindex d8f6a9a..0000000[m
+Binary files a/.github/assets/audio_search-awesomebar.png and /dev/null differ
+[1mdiff --git a/.github/assets/different-time_zone.png b/.github/assets/different-time_zone.png[m
+[1mdeleted file mode 100644[m
+[1mindex 539f711..0000000[m
+Binary files a/.github/assets/different-time_zone.png and /dev/null differ
+[1mdiff --git a/.github/assets/same-time_zone.png b/.github/assets/same-time_zone.png[m
+[1mdeleted file mode 100644[m
+[1mindex 903a6a3..0000000[m
+Binary files a/.github/assets/same-time_zone.png and /dev/null differ
+[1mdiff --git a/.github/assets/try-on-fc.png b/.github/assets/try-on-fc.png[m
+[1mdeleted file mode 100644[m
+[1mindex 4414c04..0000000[m
+Binary files a/.github/assets/try-on-fc.png and /dev/null differ
+[1mdiff --git a/.github/assets/wider-awesomebar.png b/.github/assets/wider-awesomebar.png[m
+[1mdeleted file mode 100644[m
+[1mindex 48e2b86..0000000[m
+Binary files a/.github/assets/wider-awesomebar.png and /dev/null differ
+[1mdiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml[m
+[1mdeleted file mode 100644[m
+[1mindex c821c83..0000000[m
+[1m--- a/.github/workflows/ci.yml[m
+[1m+++ /dev/null[m
+[36m@@ -1,102 +0,0 @@[m
+[31m-[m
+[31m-name: CI[m
+[31m-[m
+[31m-on:[m
+[31m-  push:[m
+[31m-    branches:[m
+[31m-      - develop[m
+[31m-  pull_request:[m
+[31m-[m
+[31m-concurrency:[m
+[31m-  group: develop-desk_navbar_extended-${{ github.event.number }}[m
+[31m-  cancel-in-progress: true[m
+[31m-[m
+[31m-jobs:[m
+[31m-  tests:[m
+[31m-    runs-on: ubuntu-latest[m
+[31m-    strategy:[m
+[31m-      fail-fast: false[m
+[31m-    name: Server[m
+[31m-[m
+[31m-    services:[m
+[31m-      redis-cache:[m
+[31m-        image: redis:alpine[m
+[31m-        ports:[m
+[31m-          - 13000:6379[m
+[31m-      redis-queue:[m
+[31m-        image: redis:alpine[m
+[31m-        ports:[m
+[31m-          - 11000:6379[m
+[31m-      redis-socketio:[m
+[31m-        image: redis:alpine[m
+[31m-        ports:[m
+[31m-          - 12000:6379[m
+[31m-      mariadb:[m
+[31m-        image: mariadb:10.6[m
+[31m-        env:[m
+[31m-          MYSQL_ROOT_PASSWORD: root[m
+[31m-        ports:[m
+[31m-          - 3306:3306[m
+[31m-        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-timeout=2s --health-retries=3[m
+[31m-[m
+[31m-    steps:[m
+[31m-      - name: Clone[m
+[31m-        uses: actions/checkout@v3[m
+[31m-[m
+[31m-      - name: Setup Python[m
+[31m-        uses: actions/setup-python@v4[m
+[31m-        with:[m
+[31m-          python-version: '3.10'[m
+[31m-[m
+[31m-      - name: Setup Node[m
+[31m-        uses: actions/setup-node@v3[m
+[31m-        with:[m
+[31m-          node-version: 16[m
+[31m-          check-latest: true[m
+[31m-[m
+[31m-      - name: Cache pip[m
+[31m-        uses: actions/cache@v2[m
+[31m-        with:[m
+[31m-          path: ~/.cache/pip[m
+[31m-          key: ${{ runner.os }}-pip-${{ hashFiles('**/*requirements.txt', '**/pyproject.toml', '**/setup.py', '**/setup.cfg') }}[m
+[31m-          restore-keys: |[m
+[31m-            ${{ runner.os }}-pip-[m
+[31m-            ${{ runner.os }}-[m
+[31m-[m
+[31m-      - name: Get yarn cache directory path[m
+[31m-        id: yarn-cache-dir-path[m
+[31m-        run: 'echo "dir=$(yarn cache dir)" >> $GITHUB_OUTPUT'[m
+[31m-[m
+[31m-      - uses: actions/cache@v3[m
+[31m-        id: yarn-cache[m
+[31m-        with:[m
+[31m-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}[m
+[31m-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}[m
+[31m-          restore-keys: |[m
+[31m-            ${{ runner.os }}-yarn-[m
+[31m-[m
+[31m-      - name: Setup[m
+[31m-        run: |[m
+[31m-          pip install frappe-bench[m
+[31m-          bench init --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench[m
+[31m-          mysql --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'"[m
+[31m-          mysql --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"[m
+[31m-[m
+[31m-      - name: Install[m
+[31m-        working-directory: /home/runner/frappe-bench[m
+[31m-        run: |[m
+[31m-          bench get-app desk_navbar_extended $GITHUB_WORKSPACE[m
+[31m-          bench setup requirements --dev[m
+[31m-          bench new-site --db-root-password root --admin-password admin test_site[m
+[31m-          bench --site test_site install-app desk_navbar_extended[m
+[31m-          bench build[m
+[31m-        env:[m
+[31m-          CI: 'Yes'[m
+[31m-[m
+[31m-      - name: Run Tests[m
+[31m-        working-directory: /home/runner/frappe-bench[m
+[31m-        run: |[m
+[31m-          bench --site test_site set-config allow_tests true[m
+[31m-          bench --site test_site run-tests --app desk_navbar_extended[m
+[31m-        env:[m
+[31m-          TYPE: server[m
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mdeleted file mode 100644[m
+[1mindex e543d12..0000000[m
+[1m--- a/.gitignore[m
+[1m+++ /dev/null[m
+[36m@@ -1,6 +0,0 @@[m
+[31m-.DS_Store[m
+[31m-*.pyc[m
+[31m-*.egg-info[m
+[31m-*.swp[m
+[31m-tags[m
+[31m-node_modules[m
+\ No newline at end of file[m
+[1mdiff --git a/.pre-commit-config.yaml b/.pre-commit-config.yaml[m
+[1mdeleted file mode 100644[m
+[1mindex 23f4c69..0000000[m
+[1m--- a/.pre-commit-config.yaml[m
+[1m+++ /dev/null[m
+[36m@@ -1,51 +0,0 @@[m
+[31m-exclude: 'node_modules|.git'[m
+[31m-default_stages: [commit][m
+[31m-fail_fast: false[m
+[31m-[m
+[31m-repos:[m
+[31m-  - repo: https://github.com/pre-commit/pre-commit-hooks[m
+[31m-    rev: v4.4.0[m
+[31m-    hooks:[m
+[31m-      - id: trailing-whitespace[m
+[31m-        files: "remote_actions.*"[m
+[31m-        exclude: ".*json$|.*txt$|.*csv|.*md"[m
+[31m-      - id: check-yaml[m
+[31m-      - id: check-merge-conflict[m
+[31m-      - id: check-ast[m
+[31m-[m
+[31m-  - repo: https://github.com/PyCQA/flake8[m
+[31m-    rev: 6.0.0[m
+[31m-    hooks:[m
+[31m-      - id: flake8[m
+[31m-        additional_dependencies: [[m
+[31m-          'flake8-bugbear',[m
+[31m-        ][m
+[31m-        args: ['--config', '.flake8'][m
+[31m-[m
+[31m-  - repo: https://github.com/timothycrosley/isort[m
+[31m-    rev: 5.12.0[m
+[31m-    hooks:[m
+[31m-      - id: isort[m
+[31m-        exclude: ".*setup.py$"[m
+[31m-[m
+[31m-  - repo: https://github.com/psf/black[m
+[31m-    rev: 23.1.0[m
+[31m-    hooks:[m
+[31m-      - id: black[m
+[31m-        additional_dependencies: ['click'][m
+[31m-[m
+[31m-  - repo: https://github.com/pre-commit/mirrors-prettier[m
+[31m-    rev: v3.0.0-alpha.6[m
+[31m-    hooks:[m
+[31m-      - id: prettier[m
+[31m-        types_or: [javascript][m
+[31m-        # Ignore any files that might contain jinja / bundles[m
+[31m-        exclude: |[m
+[31m-            (?x)^([m
+[31m-                desk_navbar_extended/public/dist/.*|[m
+[31m-                .*node_modules.*|[m
+[31m-                .*boilerplate.*|[m
+[31m-                desk_navbar_extended/www/website_script.js|[m
+[31m-                desk_navbar_extended/templates/includes/.*|[m
+[31m-                desk_navbar_extended/public/js/lib/.*[m
+[31m-            )$[m
+[1mdiff --git a/LICENSE b/LICENSE[m
+[1mnew file mode 100644[m
+[1mindex 0000000..64223b8[m
+[1m--- /dev/null[m
+[1m+++ b/LICENSE[m
+[36m@@ -0,0 +1,21 @@[m
+[32m+[m[32mMIT License[m
+[32m+[m
+[32m+[m[32mCopyright (c) 2025 Rogelio Pedroza Duarte[m
+[32m+[m
+[32m+[m[32mPermission is hereby granted, free of charge, to any person obtaining a copy[m
+[32m+[m[32mof this software and associated documentation files (the "Software"), to deal[m
+[32m+[m[32min the Software without restriction, including without limitation the rights[m
+[32m+[m[32mto use, copy, modify, merge, publish, distribute, sublicense, and/or sell[m
+[32m+[m[32mcopies of the Software, and to permit persons to whom the Software is[m
+[32m+[m[32mfurnished to do so, subject to the following conditions:[m
+[32m+[m
+[32m+[m[32mThe above copyright notice and this permission notice shall be included in all[m
+[32m+[m[32mcopies or substantial portions of the Software.[m
+[32m+[m
+[32m+[m[32mTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR[m
+[32m+[m[32mIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,[m
+[32m+[m[32mFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE[m
+[32m+[m[32mAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER[m
+[32m+[m[32mLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,[m
+[32m+[m[32mOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE[m
+[32m+[m[32mSOFTWARE.[m
+[1mdiff --git a/MANIFEST.in b/MANIFEST.in[m
+[1mdeleted file mode 100644[m
+[1mindex ed487f0..0000000[m
+[1m--- a/MANIFEST.in[m
+[1m+++ /dev/null[m
+[36m@@ -1,18 +0,0 @@[m
+[31m-include MANIFEST.in[m
+[31m-include requirements.txt[m
+[31m-include *.json[m
+[31m-include *.md[m
+[31m-include *.py[m
+[31m-include *.txt[m
+[31m-recursive-include desk_navbar_extended *.css[m
+[31m-recursive-include desk_navbar_extended *.csv[m
+[31m-recursive-include desk_navbar_extended *.html[m
+[31m-recursive-include desk_navbar_extended *.ico[m
+[31m-recursive-include desk_navbar_extended *.js[m
+[31m-recursive-include desk_navbar_extended *.json[m
+[31m-recursive-include desk_navbar_extended *.md[m
+[31m-recursive-include desk_navbar_extended *.png[m
+[31m-recursive-include desk_navbar_extended *.py[m
+[31m-recursive-include desk_navbar_extended *.svg[m
+[31m-recursive-include desk_navbar_extended *.txt[m
+[31m-recursive-exclude desk_navbar_extended *.pyc[m
+\ No newline at end of file[m
+[1mdiff --git a/README.md b/README.md[m
+[1mindex 4a670ab..c599554 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -1,28 +1,2 @@[m
+[31m-## Desk Navbar Extended[m
+[31m-[m
+[31m-Tweaks in Desk's Navbar to boost Productivity[m
+[31m-[m
+[31m-[![Try on Frappe Cloud](./.github/assets/try-on-fc.png)](https://frappecloud.com/marketplace/apps/desk_navbar_extended?referrer=a6d8da54)[m
+[31m-[m
+[31m-### Features[m
+[31m-[m
+[31m-1. Show User & Site current time in Desk's Navbar Menu[m
+[31m-[m
+[31m-![](./.github/assets/same-time_zone.png)[m
+[31m-*When User & Site TimeZones Match*[m
+[31m-[m
+[31m-![](./.github/assets/different-time_zone.png)[m
+[31m-*When User & Site TimeZones are Different*[m
+[31m-[m
+[31m-2. Wider Awesomebar[m
+[31m-[m
+[31m-![](./.github/assets/wider-awesomebar.png)[m
+[31m-[m
+[31m-3. Voice Search in Awesomebar _[WIP]_[m
+[31m-[m
+[31m-![](./.github/assets/audio_search-awesomebar.png)[m
+[31m-*Multi-language support powered by OpenAI*[m
+[31m-[m
+[31m-#### License[m
+[31m-[m
+[31m-MIT[m
+\ No newline at end of file[m
+[32m+[m[32m# desk-navbar-extended[m
+[32m+[m[32mdesk-navbar-extended[m
+[1mdiff --git a/desk_navbar_extended/__init__.py b/desk_navbar_extended/__init__.py[m
+[1mdeleted file mode 100644[m
+[1mindex f102a9c..0000000[m
+[1m--- a/desk_navbar_extended/__init__.py[m
+[1m+++ /dev/null[m
+[36m@@ -1 +0,0 @@[m
+[31m-__version__ = "0.0.1"[m
+[1mdiff --git a/desk_navbar_extended/config/__init__.py b/desk_navbar_extended/config/__init__.py[m
+[1mdeleted file mode 100644[m
+[1mindex e69de29..0000000[m
+[1mdiff --git a/desk_navbar_extended/desk_navbar_extended/__init__.py b/desk_navbar_extended/desk_navbar_extended/__init__.py[m
+[1mdeleted file mode 100644[m
+[1mindex e69de29..0000000[m
+[1mdiff --git a/desk_navbar_extended/hooks.py b/desk_navbar_extended/hooks.py[m
+[1mdeleted file mode 100644[m
+[1mindex b7d5917..0000000[m
+[1m--- a/desk_navbar_extended/hooks.py[m
+[1m+++ /dev/null[m
+[36m@@ -1,201 +0,0 @@[m
+[31m-from . import __version__ as app_version  # noqa[m
+[31m-[m
+[31m-app_name = "desk_navbar_extended"[m
+[31m-app_title = "Desk Navbar Extended"[m
+[31m-app_publisher = "Gavin D'souza"[m
+[31m-app_description = "Tweaks in Desk's Navbar to boost Productivity"[m
+[31m-app_email = "gavin18d@gmail.com"[m
+[31m-app_license = "MIT"[m
+[31m-[m
+[31m-# Includes in <head>[m
+[31m-# ------------------[m
+[31m-[m
+[31m-# include js, css files in header of desk.html[m
+[31m-# app_include_css = "/assets/desk_navbar_extended/css/desk_navbar_extended.css"[m
+[31m-app_include_js = "/assets/desk_navbar_extended/js/desk_navbar_extended.js"[m
+[31m-[m
+[31m-# include js, css files in header of web template[m
+[31m-# web_include_css = "/assets/desk_navbar_extended/css/desk_navbar_extended.css"[m
+[31m-# web_include_js = "/assets/desk_navbar_extended/js/desk_navbar_extended.js"[m
+[31m-[m
+[31m-# include custom scss in every website theme (without file extension ".scss")[m
+[31m-# website_theme_scss = "desk_navbar_extended/public/scss/website"[m
+[31m-[m
+[31m-# include js, css files in header of web form[m
+[31m-# webform_include_js = {"doctype": "public/js/doctype.js"}[m
+[31m-# webform_include_css = {"doctype": "public/css/doctype.css"}[m
+[31m-[m
+[31m-# include js in page[m
+[31m-# page_js = {"page" : "public/js/file.js"}[m
+[31m-[m
+[31m-# include js in doctype views[m
+[31m-# doctype_js = {"doctype" : "public/js/doctype.js"}[m
+[31m-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}[m
+[31m-# doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}[m
+[31m-# doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}[m
+[31m-[m
+[31m-# Home Pages[m
+[31m-# ----------[m
+[31m-[m
+[31m-# application home page (will override Website Settings)[m
+[31m-# home_page = "login"[m
+[31m-[m
+[31m-# website user home page (by Role)[m
+[31m-# role_home_page = {[m
+[31m-# 	"Role": "home_page"[m
+[31m-# }[m
+[31m-[m
+[31m-# Generators[m
+[31m-# ----------[m
+[31m-[m
+[31m-# automatically create page for each record of this doctype[m
+[31m-# website_generators = ["Web Page"][m
+[31m-[m
+[31m-# Jinja[m
+[31m-# ----------[m
+[31m-[m
+[31m-# add methods and filters to jinja environment[m
+[31m-# jinja = {[m
+[31m-# 	"methods": "desk_navbar_extended.utils.jinja_methods",[m
+[31m-# 	"filters": "desk_navbar_extended.utils.jinja_filters"[m
+[31m-# }[m
+[31m-[m
+[31m-# Installation[m
+[31m-# ------------[m
+[31m-[m
+[31m-# before_install = "desk_navbar_extended.install.before_install"[m
+[31m-after_install = "desk_navbar_extended.setup.after_install"[m
+[31m-[m
+[31m-# Uninstallation[m
+[31m-# ------------[m
+[31m-[m
+[31m-# before_uninstall = "desk_navbar_extended.uninstall.before_uninstall"[m
+[31m-after_uninstall = "desk_navbar_extended.setup.after_uninstall"[m
+[31m-[m
+[31m-# Desk Notifications[m
+[31m-# ------------------[m
+[31m-# See frappe.core.notifications.get_notification_config[m
+[31m-[m
+[31m-# notification_config = "desk_navbar_extended.notifications.get_notification_config"[m
+[31m-[m
+[31m-# Permissions[m
+[31m-# -----------[m
+[31m-# Permissions evaluated in scripted ways[m
+[31m-[m
+[31m-# permission_query_conditions = {[m
+[31m-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",[m
+[31m-# }[m
+[31m-#[m
+[31m-# has_permission = {[m
+[31m-# 	"Event": "frappe.desk.doctype.event.event.has_permission",[m
+[31m-# }[m
+[31m-[m
+[31m-# DocType Class[m
+[31m-# ---------------[m
+[31m-# Override standard doctype classes[m
+[31m-[m
+[31m-# override_doctype_class = {[m
+[31m-# 	"ToDo": "custom_app.overrides.CustomToDo"[m
+[31m-# }[m
+[31m-[m
+[31m-# Document Events[m
+[31m-# ---------------[m
+[31m-# Hook on document methods and events[m
+[31m-[m
+[31m-# doc_events = {[m
+[31m-# 	"*": {[m
+[31m-# 		"on_update": "method",[m
+[31m-# 		"on_cancel": "method",[m
+[31m-# 		"on_trash": "method"[m
+[31m-# 	}[m
+[31m-# }[m
+[31m-[m
+[31m-# Scheduled Tasks[m
+[31m-# ---------------[m
+[31m-[m
+[31m-# scheduler_events = {[m
+[31m-# 	"all": [[m
+[31m-# 		"desk_navbar_extended.tasks.all"[m
+[31m-# 	],[m
+[31m-# 	"daily": [[m
+[31m-# 		"desk_navbar_extended.tasks.daily"[m
+[31m-# 	],[m
+[31m-# 	"hourly": [[m
+[31m-# 		"desk_navbar_extended.tasks.hourly"[m
+[31m-# 	],[m
+[31m-# 	"weekly": [[m
+[31m-# 		"desk_navbar_extended.tasks.weekly"[m
+[31m-# 	],[m
+[31m-# 	"monthly": [[m
+[31m-# 		"desk_navbar_extended.tasks.monthly"[m
+[31m-# 	],[m
+[31m-# }[m
+[31m-[m
+[31m-# Testing[m
+[31m-# -------[m
+[31m-[m
+[31m-# before_tests = "desk_navbar_extended.install.before_tests"[m
+[31m-[m
+[31m-# Overriding Methods[m
+[31m-# ------------------------------[m
+[31m-#[m
+[31m-# override_whitelisted_methods = {[m
+[31m-# 	"frappe.desk.doctype.event.event.get_events": "desk_navbar_extended.event.get_events"[m
+[31m-# }[m
+[31m-#[m
+[31m-# each overriding function accepts a `data` argument;[m
+[31m-# generated from the base implementation of the doctype dashboard,[m
+[31m-# along with any modifications made in other Frappe apps[m
+[31m-# override_doctype_dashboards = {[m
+[31m-# 	"Task": "desk_navbar_extended.task.get_dashboard_data"[m
+[31m-# }[m
+[31m-[m
+[31m-# exempt linked doctypes from being automatically cancelled[m
+[31m-#[m
+[31m-# auto_cancel_exempted_doctypes = ["Auto Repeat"][m
+[31m-[m
+[31m-# Ignore links to specified DocTypes when deleting documents[m
+[31m-# -----------------------------------------------------------[m
+[31m-[m
+[31m-# ignore_links_on_delete = ["Communication", "ToDo"][m
+[31m-[m
+[31m-# Request Events[m
+[31m-# ----------------[m
+[31m-# before_request = ["desk_navbar_extended.utils.before_request"][m
+[31m-# after_request = ["desk_navbar_extended.utils.after_request"][m
+[31m-[m
+[31m-# Job Events[m
+[31m-# ----------[m
+[31m-# before_job = ["desk_navbar_extended.utils.before_job"][m
+[31m-# after_job = ["desk_navbar_extended.utils.after_job"][m
+[31m-[m
+[31m-# User Data Protection[m
+[31m-# --------------------[m
+[31m-[m
+[31m-# user_data_fields = [[m
+[31m-# 	{[m
+[31m-# 		"doctype": "{doctype_1}",[m
+[31m-# 		"filter_by": "{filter_by}",[m
+[31m-# 		"redact_fields": ["{field_1}", "{field_2}"],[m
+[31m-# 		"partial": 1,[m
+[31m-# 	},[m
+[31m-# 	{[m
+[31m-# 		"doctype": "{doctype_2}",[m
+[31m-# 		"filter_by": "{filter_by}",[m
+[31m-# 		"partial": 1,[m
+[31m-# 	},[m
+[31m-# 	{[m
+[31m-# 		"doctype": "{doctype_3}",[m
+[31m-# 		"strict": False,[m
+[31m-# 	},[m
+[31m-# 	{[m
+[31m-# 		"doctype": "{doctype_4}"[m
+[31m-# 	}[m
+[31m-# ][m
+[31m-[m
+[31m-# Authentication and authorization[m
+[31m-# --------------------------------[m
+[31m-[m
+[31m-# auth_hooks = [[m
+[31m-# 	"desk_navbar_extended.auth.validate"[m
+[31m-# ][m
+[1mdiff --git a/desk_navbar_extended/modules.txt b/desk_navbar_extended/modules.txt[m
+[1mdeleted file mode 100644[m
+[1mindex 1d851f5..0000000[m
+[1m--- a/desk_navbar_extended/modules.txt[m
+[1m+++ /dev/null[m
+[36m@@ -1 +0,0 @@[m
+[31m-Desk Navbar Extended[m
+\ No newline at end of file[m
+[1mdiff --git a/desk_navbar_extended/patches.txt b/desk_navbar_extended/patches.txt[m
+[1mdeleted file mode 100644[m
+[1mindex e69de29..0000000[m
+[1mdiff --git a/desk_navbar_extended/public/.gitkeep b/desk_navbar_extended/public/.gitkeep[m
+[1mdeleted file mode 100644[m
+[1mindex e69de29..0000000[m
+[1mdiff --git a/desk_navbar_extended/public/js/desk_navbar_extended.js b/desk_navbar_extended/public/js/desk_navbar_extended.js[m
+[1mdeleted file mode 100644[m
+[1mindex a12eeb0..0000000[m
+[1m--- a/desk_navbar_extended/public/js/desk_navbar_extended.js[m
+[1m+++ /dev/null[m
+[36m@@ -1,66 +0,0 @@[m
+[31m-$(document).ready(function () {[m
+[31m-  clockUpdate();[m
+[31m-  setInterval(clockUpdate, 1000);[m
+[31m-});[m
+[31m-[m
+[31m-function padZero(x) {[m
+[31m-  return x < 10 ? `0${x}` : x;[m
+[31m-}[m
+[31m-[m
+[31m-function base12(x) {[m
+[31m-  if (x > 12) {[m
+[31m-    x = x - 12;[m
+[31m-  } else if (x == 0) {[m
+[31m-    x = 12;[m
+[31m-  }[m
+[31m-  return x;[m
+[31m-}[m
+[31m-[m
+[31m-function formatTime(dt, seconds) {[m
+[31m-  const h = padZero(base12(dt.getHours()));[m
+[31m-  const m = padZero(dt.getMinutes());[m
+[31m-  const s = padZero(dt.getSeconds());[m
+[31m-  const suffix = dt.getHours() > 12 ? "PM" : "AM";[m
+[31m-[m
+[31m-  return `${h}:${m}:${s} <small>${suffix}</small>`;[m
+[31m-}[m
+[31m-[m
+[31m-function clockUpdate() {[m
+[31m-  let clock_html;[m
+[31m-  const container_style =[m
+[31m-    'style="display: grid;grid-template-columns: auto auto;justify-items: stretch;justify-content: space-between;"';[m
+[31m-  const container_item_style = 'style="font-weight:bold;font-size:large;"';[m
+[31m-  const is_multi_clock =[m
+[31m-    frappe.boot.time_zone.user &&[m
+[31m-    frappe.boot.time_zone.user != frappe.boot.time_zone.system;[m
+[31m-[m
+[31m-  if (is_multi_clock) {[m
+[31m-    const now_user = new Date(frappe.datetime.convert_to_user_tz());[m
+[31m-    const now_sys = new Date(frappe.datetime.convert_to_system_tz());[m
+[31m-    clock_html = `[m
+[31m-      <div ${container_style}>[m
+[31m-        <div>User:</div><div ${container_item_style}>${formatTime([m
+[31m-          now_user,[m
+[31m-        )}</div>[m
+[31m-        <div>Site:</div><div>${formatTime(now_sys)}</div>[m
+[31m-        </div>`;[m
+[31m-  } else {[m
+[31m-    const now_user = new Date(frappe.datetime.convert_to_user_tz());[m
+[31m-    clock_html = `<div ${container_style}>[m
+[31m-      <div>Time:</div><div ${container_item_style}>${formatTime(now_user)}</div>[m
+[31m-      </div>`;[m
+[31m-  }[m
+[31m-[m
+[31m-  $("#desk-navbar-extended-clock").html(`<div>${clock_html}</div>`);[m
+[31m-}[m
+[31m-[m
+[31m-setTimeout(() => {[m
+[31m-  $(".dropdown-navbar-user a:contains('Show Time')").attr([m
+[31m-    "id",[m
+[31m-    "desk-navbar-extended-clock",[m
+[31m-  );[m
+[31m-  $(".dropdown-navbar-user button:contains('Show Time')").attr([m
+[31m-    "id",[m
+[31m-    "desk-navbar-extended-clock",[m
+[31m-  );[m
+[31m-}, 1000);[m
+[1mdiff --git a/desk_navbar_extended/setup.py b/desk_navbar_extended/setup.py[m
+[1mdeleted file mode 100644[m
+[1mindex 1b6be4b..0000000[m
+[1m--- a/desk_navbar_extended/setup.py[m
+[1m+++ /dev/null[m
+[36m@@ -1,46 +0,0 @@[m
+[31m-import frappe[m
+[31m-[m
+[31m-NAVBAR_ITEM_LABEL = "Show Time"[m
+[31m-NAVBAR_EXTND_ITEMS = [[m
+[31m-    {[m
+[31m-        "item_label": NAVBAR_ITEM_LABEL,[m
+[31m-        "item_type": "Action",[m
+[31m-        "action": "() => {}",[m
+[31m-        "idx": 1,[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "item_type": "Separator",[m
+[31m-        "idx": 2,[m
+[31m-    },[m
+[31m-][m
+[31m-[m
+[31m-[m
+[31m-def after_install():[m
+[31m-    if frappe.db.exists("Navbar Item", {"item_label": NAVBAR_ITEM_LABEL}):[m
+[31m-        return[m
+[31m-[m
+[31m-    navbar_settings = frappe.get_single("Navbar Settings")[m
+[31m-    for ni in navbar_settings.settings_dropdown:[m
+[31m-        ni.idx = ni.idx + len(NAVBAR_EXTND_ITEMS)[m
+[31m-    navbar_settings.extend("settings_dropdown", NAVBAR_EXTND_ITEMS)[m
+[31m-    navbar_settings.save()[m
+[31m-    frappe.db.commit()[m
+[31m-[m
+[31m-[m
+[31m-def after_uninstall():[m
+[31m-    if not frappe.db.exists("Navbar Item", {"item_label": NAVBAR_ITEM_LABEL}):[m
+[31m-        return[m
+[31m-[m
+[31m-    patch_flag = frappe.flags.in_patch[m
+[31m-    frappe.flags.in_patch = True[m
+[31m-    navbar_settings = frappe.get_single("Navbar Settings")[m
+[31m-[m
+[31m-    for i, ni in enumerate(navbar_settings.settings_dropdown):[m
+[31m-        if ni.item_label == NAVBAR_ITEM_LABEL:[m
+[31m-            navbar_settings.settings_dropdown.pop(i)[m
+[31m-            if navbar_settings.settings_dropdown[i + 1].item_stype == "Separator":[m
+[31m-                navbar_settings.settings_dropdown.pop(i + 1)[m
+[31m-            break[m
+[31m-    navbar_settings.save()[m
+[31m-    frappe.db.commit()[m
+[31m-    frappe.flags.in_patch = patch_flag[m
+[1mdiff --git a/desk_navbar_extended/templates/__init__.py b/desk_navbar_extended/templates/__init__.py[m
+[1mdeleted file mode 100644[m
+[1mindex e69de29..0000000[m
+[1mdiff --git a/desk_navbar_extended/templates/pages/__init__.py b/desk_navbar_extended/templates/pages/__init__.py[m
+[1mdeleted file mode 100644[m
+[1mindex e69de29..0000000[m
+[1mdiff --git a/desk_navbar_extended/www/__init__.py b/desk_navbar_extended/www/__init__.py[m
+[1mdeleted file mode 100644[m
+[1mindex e69de29..0000000[m
+[1mdiff --git a/license.txt b/license.txt[m
+[1mdeleted file mode 100644[m
+[1mindex 2fdf7c7..0000000[m
+[1m--- a/license.txt[m
+[1m+++ /dev/null[m
+[36m@@ -1 +0,0 @@[m
+[31m-License: MIT[m
+\ No newline at end of file[m
+[1mdiff --git a/pyproject.toml b/pyproject.toml[m
+[1mdeleted file mode 100644[m
+[1mindex bddef1c..0000000[m
+[1m--- a/pyproject.toml[m
+[1m+++ /dev/null[m
+[36m@@ -1,29 +0,0 @@[m
+[31m-[project][m
+[31m-name = "desk_navbar_extended"[m
+[31m-authors = [[m
+[31m-    { name = "Gavin D'souza", email = "gavin18d@gmail.com"}[m
+[31m-][m
+[31m-description = "Tweaks in Desk's Navbar to boost Productivity"[m
+[31m-requires-python = ">=3.8"[m
+[31m-readme = "README.md"[m
+[31m-dynamic = ["version"][m
+[31m-dependencies = [[m
+[31m-    # frappe -- https://github.com/frappe/frappe is installed via 'bench init'[m
+[31m-][m
+[31m-[m
+[31m-[build-system][m
+[31m-requires = ["flit_core >=3.4,<4"][m
+[31m-build-backend = "flit_core.buildapi"[m
+[31m-[m
+[31m-[tool.bench.dev-dependencies][m
+[31m-[m
+[31m-[tool.black][m
+[31m-line-length = 99[m
+[31m-[m
+[31m-[tool.isort][m
+[31m-line_length = 99[m
+[31m-multi_line_output = 3[m
+[31m-include_trailing_comma = true[m
+[31m-force_grid_wrap = 0[m
+[31m-use_parentheses = true[m
+[31m-ensure_newline_before_comments = true[m
